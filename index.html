@@ -407,13 +407,14 @@ document.addEventListener('click',e=>{
 
 /* game player */
 const GUARD='<style>html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:manipulation}input,textarea{-webkit-user-select:text;user-select:text}</style><script>document.addEventListener("gesturestart",function(e){e.preventDefault()});document.addEventListener("contextmenu",function(e){e.preventDefault()});document.addEventListener("dragstart",function(e){e.preventDefault()});<\/script>';
+const GAUDIO='<script>'+"(function(){var L=[],O=window.AudioContext||window.webkitAudioContext,silent=null;if(O){var W=function(o){var c=o===undefined?new O():new O(o);L.push(c);return c};W.prototype=O.prototype;try{Object.setPrototypeOf(W,O)}catch(e){}window.AudioContext=W;window.webkitAudioContext=W}window.__gbContexts=L;function session(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}}function loop(){if(silent||navigator.audioSession)return;try{var sr=8000,n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);silent=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));silent.loop=true;silent.setAttribute('playsinline','');var p=silent.play();p&&p.catch&&p.catch(function(){silent=null})}catch(e){}}function unlock(){session();loop();for(var i=0;i<L.length;i++){var c=L[i];try{if(c.state!=='running'&&c.state!=='closed'){var r=c.resume();r&&r.catch&&r.catch(function(){})}if(!c.__gbPing){c.__gbPing=1;var s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}}catch(e){}}}window.__gbUnlock=unlock;session();['touchend','pointerup','click','keydown'].forEach(function(t){document.addEventListener(t,unlock,{capture:true,passive:true})});document.addEventListener('visibilitychange',function(){if(!document.hidden)for(var i=0;i<L.length;i++){try{L[i].state!=='running'&&L[i].state!=='closed'&&L[i].resume()}catch(e){}}});})();"+'<\/script>';
 const FONTCSS="@font-face{font-family:'Grandstander';font-style:normal;font-weight:100 900;font-display:swap;src:url("+new URL('grandstander.woff2',location.href).href+") format('woff2')}";
 function gameHTML(id){
   if(cache[id])return cache[id];
   const bin=atob(RAW[id]);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   let h=new TextDecoder().decode(u8);
   h=h.replace(/<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/gi,'').replace(/<head[^>]*>/i,m=>m+'<style>'+FONTCSS+'</style>');
-  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+GUARD+'<!--GBVOICE-->'):GUARD+'<!--GBVOICE-->'+h;
+  h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+GUARD+GAUDIO+'<!--GBVOICE-->'):GUARD+GAUDIO+'<!--GBVOICE-->'+h;
   return cache[id]=h;
 }
 const player=$('#player'),splash=$('#splash');
