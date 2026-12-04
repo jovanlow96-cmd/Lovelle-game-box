@@ -183,22 +183,35 @@ body.playing .lock{display:none}
 .empty{color:#fff;font-weight:800;font-size:20px;padding:20px}
 @media (max-width:600px){header{padding:0 50px}.card .name{white-space:normal;font-size:17px;min-height:2.6em;display:grid;place-items:center;padding:6px 4px 10px}.moon-badge{width:34px;height:34px;left:6px;top:6px}.moon-badge svg{width:19px;height:19px}.card{border-radius:24px;padding:8px 8px 0}.card .pic{border-radius:18px;border-width:3px}.card .play{width:42px;height:42px}.card .play svg{width:20px;height:20px}.sun{width:70px;height:70px}}
 
-/* picture groups: big round picture buttons a non-reader can use */
+/* picture groups: a home screen of huge picture tiles, then that group's games */
 body{transition:background .4s}
-.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,2.6vw,30px);margin:0 0 clamp(16px,2.4vw,26px)}
-.tab{--c:#ff922b;--d:#d9480f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
-.tab .ball{width:clamp(66px,9.4vw,100px);height:clamp(66px,9.4vw,100px);border-radius:50%;background:var(--c);box-shadow:0 6px 0 var(--d),0 9px 14px rgba(0,0,0,.15);display:grid;place-items:center;font-size:clamp(38px,5.4vw,58px);line-height:1;border:5px solid rgba(255,255,255,.55);transition:border-color .2s,box-shadow .2s}
-.tab .lab{font-weight:800;font-size:clamp(13px,1.6vw,17px);color:#fff;background:var(--d);border-radius:999px;padding:2px 12px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;opacity:.8}
-.tab.on{transform:translateY(-4px) scale(1.14)}
-.tab.on .ball{border-color:#fff;box-shadow:0 6px 0 var(--d),0 0 0 7px rgba(255,255,255,.55),0 12px 18px rgba(0,0,0,.2)}
-.tab.on .lab{opacity:1}
-.tab:not(.on) .ball{filter:saturate(.8)}
-.tab.press{transform:translateY(3px) scale(.95)}
-.tab.wig .ball{animation:wig2 .6s ease}
-.tab.bounce .ball{animation:boing .55s ease both}
-.tab .zh{font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.grid.homeg{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.6vw,34px);max-width:1100px;margin:0 auto}
+.homeg .gtile{grid-column:span 2}
+@media (orientation:landscape) and (min-width:601px){.homeg .gtile:nth-child(4):nth-last-child(2){grid-column:2/span 2}}
+.gtile{--c:#ff922b;--d:#d9480f;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:5/4;border-radius:44px;background:var(--c);border:7px solid rgba(255,255,255,.7);box-shadow:0 12px 0 var(--d),0 18px 26px rgba(0,0,0,.18);padding:8px;animation:bob 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s);transition:transform .12s;overflow:hidden}
+.gtile .gpic{font-size:clamp(64px,min(15vw,19vh),160px);line-height:1;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.gtile .glab{font-weight:800;font-size:clamp(24px,3.3vw,40px);line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.gtile .peek{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.gtile .peek img{width:clamp(38px,5vw,62px);aspect-ratio:512/360;object-fit:cover;border-radius:8px;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.gtile.press{transform:translateY(9px) scale(.96);box-shadow:0 3px 0 var(--d),0 6px 10px rgba(0,0,0,.18);animation:none}
+.gtile.go{animation:boing .45s ease both}
+.gtile.wig .gpic{animation:wig2 .6s ease}
+.zh{font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.tabs{display:flex;align-items:center;justify-content:center;gap:20px;margin:0 0 clamp(14px,2vw,22px);position:relative;min-height:96px}
+.backBtn{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;height:clamp(78px,9vw,96px);padding:0 22px 0 14px;border-radius:999px;background:#fff;box-shadow:0 7px 0 var(--d),0 10px 16px rgba(0,0,0,.15);animation:backPulse 2.4s ease-in-out infinite}
+.backBtn .arr{font-size:clamp(40px,5vw,54px);line-height:1;color:var(--d)}
+.backBtn .mini{display:grid;grid-template-columns:repeat(3,auto);gap:3px}
+.backBtn .mini i{font-style:normal;width:clamp(22px,2.6vw,28px);height:clamp(22px,2.6vw,28px);border-radius:50%;display:grid;place-items:center;font-size:clamp(13px,1.6vw,17px)}
+.backBtn.press{transform:translateY(calc(-50% + 5px)) scale(.96);box-shadow:0 2px 0 var(--d)}
+@keyframes backPulse{50%{transform:translateY(-50%) scale(1.05)}}
+.gbadge{display:flex;align-items:center;gap:14px}
+.gbadge .ball{width:clamp(78px,9vw,96px);height:clamp(78px,9vw,96px);border-radius:50%;background:var(--c);border:5px solid #fff;box-shadow:0 6px 0 var(--d);display:grid;place-items:center;font-size:clamp(46px,5.6vw,60px)}
+.gbadge .lab{font-weight:800;font-size:clamp(30px,4.4vw,52px);color:#fff;-webkit-text-stroke:2px var(--d);paint-order:stroke fill;text-shadow:0 4px 0 var(--d)}
+body.ingroup header{display:none}
+body.ingroup #scroller .wrap{padding-top:4px}
 .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:600px){.tabs{gap:8px}.tab .ball{width:58px;height:58px;font-size:32px;border-width:4px}.tab .lab{font-size:12px;padding:1px 8px}.tab.on{transform:translateY(-2px) scale(1.08)}}
+@media (orientation:portrait) and (min-width:601px){.grid.homeg{grid-template-columns:repeat(4,minmax(0,1fr))}.homeg .gtile:nth-child(n){grid-column:span 2}.homeg .gtile:nth-child(5):last-child{grid-column:2/span 2}}
+@media (max-width:600px){.grid.homeg{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.homeg .gtile:nth-child(n){grid-column:span 2}.homeg .gtile:nth-child(5):last-child{grid-column:2/span 2}.gtile{border-radius:30px;border-width:5px}.gtile .peek{display:none}.tabs{min-height:72px}.backBtn{padding:0 12px}.backBtn .mini{display:none}.gbadge .lab{font-size:28px}}
 /* gentle warning before play time ends */
 #warn{position:fixed;z-index:34;left:50%;top:max(env(safe-area-inset-top),14px);transform:translate(-50%,-160%);display:flex;align-items:center;gap:14px;background:linear-gradient(170deg,#1d2559,#3a2f7a);color:#fff;border:5px solid #fff3bf;border-radius:999px;padding:10px 28px 10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:none;transition:transform .7s cubic-bezier(.2,1.3,.4,1),padding .5s,gap .5s}
 #warn.on{transform:translate(-50%,0)}
@@ -459,28 +472,38 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic(.
 const playIcon='<svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l13.5-8.5a1 1 0 0 0 0-1.8L7.5 2.6A1 1 0 0 0 6 3.5z"/></svg>';
 const moonIcon='<svg viewBox="0 0 24 24"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/></svg>';
 function groupsOn(){return GROUPS.filter(gr=>GAMES.some(g=>g.grp===gr.id&&!S.hidden.includes(g.id)))}
-function curGroup(){const on=groupsOn();return on.find(x=>x.id===S.group)||on[0]||null}
-function paintGroup(gr){if(!gr)return;document.body.style.setProperty('--sky1',gr.s1);document.body.style.setProperty('--sky2',gr.s2)}
-function renderTabs(){const on=groupsOn(),cur=curGroup();
-  $('#tabs').innerHTML=on.map(gr=>`<button class="tab${cur&&gr.id===cur.id?' on':''}" data-g="${gr.id}" style="--c:${gr.c};--d:${gr.d}" aria-label="${gr.name}" aria-pressed="${!!(cur&&gr.id===cur.id)}"><span class="ball">${gr.pic}</span><span class="lab${gr.zh?' zh':''}">${gr.name}</span></button>`).join('');
-  $('#tabs').hidden=on.length<2}
+let view='home';
+function curGroup(){const on=groupsOn();if(on.length<2)return on[0]||null;return view==='home'?null:(on.find(x=>x.id===view)||null)}
+function paintGroup(gr){document.body.style.setProperty('--sky1',gr?gr.s1:'#5cc8ff');document.body.style.setProperty('--sky2',gr?gr.s2:'#bfeaff')}
+function renderBar(gr){const bar=$('#tabs');document.body.classList.toggle('ingroup',!!gr&&groupsOn().length>1);
+  if(!gr||groupsOn().length<2){bar.innerHTML='';bar.hidden=true;return}
+  bar.hidden=false;bar.style.setProperty('--c',gr.c);bar.style.setProperty('--d',gr.d);
+  bar.innerHTML=`<button class="backBtn" id="backBtn" aria-label="Back to the pictures"><span class="arr">⬅</span><span class="mini">${GROUPS.filter(x=>groupsOn().includes(x)).map(x=>`<i style="background:${x.c}">${x.pic}</i>`).join('')}</span></button><div class="gbadge"><span class="ball">${gr.pic}</span><span class="lab${gr.zh?' zh':''}">${gr.name}</span></div>`}
 function render(){
-  const gr=curGroup();renderTabs();paintGroup(gr);
+  const gr=curGroup();renderBar(gr);paintGroup(gr);
+  const grid=$('#grid');
+  if(!gr&&groupsOn().length>1){grid.classList.remove('g4');grid.classList.add('homeg');
+    grid.innerHTML=groupsOn().map((g2,i)=>{const th=GAMES.filter(g=>g.grp===g2.id&&!S.hidden.includes(g.id)).slice(0,3);
+      return `<button class="gtile" data-g="${g2.id}" style="--c:${g2.c};--d:${g2.d};--i:${i}" aria-label="${g2.name}"><span class="gpic">${g2.pic}</span><span class="glab${g2.zh?' zh':''}">${g2.name}</span><span class="peek">${th.map(g=>`<img alt="" src="${THUMBS[g.id]}">`).join('')}</span></button>`}).join('');
+    return}
+  grid.classList.remove('homeg');
   const list=GAMES.filter(g=>!S.hidden.includes(g.id)&&(!gr||g.grp===gr.id));
-  $('#grid').classList.toggle('g4',list.length>3&&innerWidth>=900&&innerWidth>innerHeight);
-  $('#grid').innerHTML=list.length?list.map((g,i)=>`<button class="card${g.shelf==='story'?' story':''}" data-id="${g.id}" style="--c:${gr?gr.c:g.c};--d:${gr?gr.d:g.d};--i:${i}" aria-label="${g.name}"><span class="pic"><img alt="" src="${THUMBS[g.id]}"><span class="play">${playIcon}</span>${g.shelf==='story'?`<span class="moon-badge">${moonIcon}</span>`:''}</span><span class="name">${g.name}</span></button>`).join(''):'<p class="empty">Grown-ups: switch some games on in settings.</p>';
+  grid.classList.toggle('g4',list.length>3&&innerWidth>=900&&innerWidth>innerHeight);
+  grid.innerHTML=list.length?list.map((g,i)=>`<button class="card${g.shelf==='story'?' story':''}" data-id="${g.id}" style="--c:${gr?gr.c:g.c};--d:${gr?gr.d:g.d};--i:${i}" aria-label="${g.name}"><span class="pic"><img alt="" src="${THUMBS[g.id]}"><span class="play">${playIcon}</span>${g.shelf==='story'?`<span class="moon-badge">${moonIcon}</span>`:''}</span><span class="name">${g.name}</span></button>`).join(''):'<p class="empty">Grown-ups: switch some games on in settings.</p>';
 }
 render();
-addEventListener('resize',()=>{const gr=curGroup(),n=GAMES.filter(g=>!S.hidden.includes(g.id)&&(!gr||g.grp===gr.id)).length;$('#grid').classList.toggle('g4',n>3&&innerWidth>=900&&innerWidth>innerHeight)});
-function pickGroup(id,speakIt=true){const gr=GROUPS.find(x=>x.id===id);if(!gr)return;const same=S.group===id;S.group=id;save();render();
-  const t=document.querySelector(`.tab[data-g="${id}"]`);if(t){t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce')}
-  blip(same?660:520,same?990:1040,.14);if(speakIt){gr.zh?sayZh(gr.say):say(gr.say)}
-  $('#scroller').scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tab');if(t)t.classList.add('press')});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.tab.press').forEach(t=>t.classList.remove('press'))));
-$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;e.stopPropagation();pickGroup(t.dataset.g)});
+addEventListener('resize',()=>{const gr=curGroup();if(!gr)return;const n=GAMES.filter(g=>!S.hidden.includes(g.id)&&g.grp===gr.id).length;$('#grid').classList.toggle('g4',n>3&&innerWidth>=900&&innerWidth>innerHeight)});
+function pickGroup(id){const gr=GROUPS.find(x=>x.id===id);if(!gr)return;
+  const t=document.querySelector(`.gtile[data-g="${id}"]`);if(t){t.classList.add('go')}
+  chime();gr.zh?sayZh(gr.say):say(gr.say);
+  setTimeout(()=>{view=id;S.group=id;save();render();$('#scroller').scrollTo({top:0})},t?380:0)}
+function goHome(){view='home';render();blip(880,440,.18,'triangle',.2);$('#scroller').scrollTo({top:0});setTimeout(()=>say('Pick a picture!'),150);introTabs(300)}
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.gtile,.backBtn');if(t)t.classList.add('press')});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>document.querySelectorAll('.gtile.press,.backBtn.press').forEach(t=>t.classList.remove('press'))));
+$('#grid').addEventListener('click',e=>{const t=e.target.closest('.gtile');if(!t)return;e.stopPropagation();pickGroup(t.dataset.g)});
+$('#tabs').addEventListener('click',e=>{if(!e.target.closest('.backBtn'))return;e.stopPropagation();goHome()});
 let introT=[];
-function introTabs(){introT.forEach(clearTimeout);introT=[];[...document.querySelectorAll('.tab')].forEach((t,i)=>introT.push(setTimeout(()=>{t.classList.remove('wig');void t.offsetWidth;t.classList.add('wig')},900+i*450)))}
+function introTabs(start=900){introT.forEach(clearTimeout);introT=[];[...document.querySelectorAll('.gtile')].forEach((t,i)=>introT.push(setTimeout(()=>{t.classList.remove('wig');void t.offsetWidth;t.classList.add('wig')},start+i*420)))}
 
 let busy=false;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(c)c.classList.add('press')});
@@ -633,7 +656,7 @@ setInterval(()=>{if(!endAt||restOn())return;const left=endAt-Date.now();
 startTimer();
 document.addEventListener('pointerdown',e=>{
   if(woke)return;woke=true;
-  if(!e.target.closest('.card,.lock,.tab')){setTimeout(()=>say('Hi Lovelle! Tap a picture to choose your games!'),150);introTabs()}
+  if(!e.target.closest('.card,.lock,.gtile')){setTimeout(()=>say('Hi Lovelle! Tap a picture to choose your games!'),150);introTabs()}
   const d=document.documentElement;const f=d.requestFullscreen||d.webkitRequestFullscreen;try{const p=f&&f.call(d);p&&p.catch&&p.catch(()=>{})}catch(e){}
 },true);
 
