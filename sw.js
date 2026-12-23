@@ -1,10 +1,9 @@
 // Offline cache for Lovelle's Game Box. Bump VERSION whenever any file changes.
-const VERSION='gamebox-v21';
+const VERSION='gamebox-v22';
 const FILES=['./','index.html','art.js','grandstander.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // Real animal clips and their still pictures. They stay in their own cache across updates: to change a clip, give it a new file name.
 const MEDIA='gamebox-media';
-const CLIPS=['real/bg.jpg',...'bird cat cow dog duck elephant fish p-black p-brown p-calico p-ginger p-grey p-siamese p-tabby p-white panda pig rabbit s-cat s-cat-eat s-cow-eat s-dog s-dog-eat s-elephant-eat s-giraffe s-giraffe-eat s-horse s-horse-eat s-monkey s-monkey-eat s-parrot s-parrot-eat s-rabbit s-sheep-eat s-squirrel s-squirrel-eat s-zebra s-zebra-eat sc-dream sc-field sc-meadow sc-night sc-palace sc-room sc-snow sc-theatre sheep tiger'.split(' ').flatMap(n=>['real/'+n+'.mp4','real/'+n+'.jpg']),
-  ...'a-bunb a-chick a-corgi a-cow a-duck a-pig a-sheep a-tab a-turtle k-black-i k-black-o k-blue-i k-blue-o k-cream-i k-cream-o k-ginger-i k-ginger-o k-grey-i k-grey-o k-lilac-i k-lilac-o k-pink-i k-pink-o k-silver-eat k-silver-happy k-silver-sleep k-white-i k-white-o'.split(' ').map(n=>'real/'+n+'.webp')];
+const CLIPS=['real/bg.jpg',...'bird cat cow dog duck elephant fish m-kit m-play m-sil p-black p-brown p-calico p-ginger p-grey p-siamese p-tabby p-white panda pig rabbit s-cat s-cat-eat s-cow-eat s-dog s-dog-eat s-elephant-eat s-giraffe s-giraffe-eat s-horse s-horse-eat s-monkey s-monkey-eat s-parrot s-parrot-eat s-rabbit s-sheep-eat s-squirrel s-squirrel-eat s-zebra s-zebra-eat sc-dream sc-field sc-meadow sc-night sc-palace sc-room sc-snow sc-theatre sc-world sheep tiger'.split(' ').flatMap(n=>['real/'+n+'.mp4','real/'+n+'.jpg'])];
 async function saveClips(){
   const c=await caches.open(MEDIA);
   // one at a time per lane; a clip that fails is fetched again the first time a game asks for it
