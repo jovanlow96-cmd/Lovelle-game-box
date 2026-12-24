@@ -1,5 +1,5 @@
 // Offline cache for Lovelle's Game Box. Bump VERSION whenever any file changes.
-const VERSION='gamebox-v33';
+const VERSION='gamebox-v34';
 const FILES=['./','index.html','art.js','grandstander.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // Real animal clips and their still pictures. They stay in their own cache across updates: to change a clip, give it a new file name.
 const MEDIA='gamebox-media';
@@ -13,7 +13,9 @@ const CLIPS=['real/bg.jpg',...'bird cat cow dog duck elephant fish m-kit m-play 
   // Trace and go: the tiger cub, the meadow and the tile film
   ...'cub.bin flowers.jpg grass.jpg sand.jpg tile.jpg tile.mp4'.split(' ').map(n=>'trace/'+n),
   // Link the Same: the animals, toys and numbers, and the garden
-  ...'garden.jpg models.bin tile.jpg tile.mp4'.split(' ').map(n=>'link/'+n)];
+  ...'garden.jpg models.bin tile.jpg tile.mp4'.split(' ').map(n=>'link/'+n),
+  // starting page: the room, the kitten who waves, and the moving pictures
+  ...'box.webp count.jpg g-animals.jpg g-chinese.jpg g-draw.jpg g-kitty.jpg g-princess.jpg hello-tall.jpg hello-tall.mp4 hello-wide.jpg hello-wide.mp4 kitten.jpg kitten.mp4 link.jpg listen.jpg princess.jpg princess.mp4 room.jpg title-line.webp title.webp trace.jpg wave-tall.mp4 wave-wide.mp4'.split(' ').map(n=>'home/'+n)];
 async function saveClips(){
   const c=await caches.open(MEDIA);
   // one at a time per lane; a clip that fails is fetched again the first time a game asks for it
@@ -32,7 +34,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   if(r.mode==='navigate'){e.respondWith(pageFirst(r));return}
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{
-    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|kitten|puppy|market|trace|link)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
+    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|kitten|puppy|market|trace|link|home)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
     return res;
   })));
 });
