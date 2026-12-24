@@ -1,5 +1,9 @@
 # Lovelle's Game Box
 
-20 offline games for Lovelle. Play at https://jovanlow96-cmd.github.io/Lovelle-game-box/
+Offline games for Lovelle. Play at https://jovanlow96-cmd.github.io/Lovelle-game-box/
 
 On iPad: open in Safari, Share, Add to Home Screen, then open it once while online.
+
+## Credits
+
+My Kitten uses the cat model from [ragdoll-pet](https://github.com/lin-pycom/ragdoll-pet) by lin-pycom (布偶猫模型：lin-pycom), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was changed: kitten proportions, fewer triangles, fur strands packed for the browser. The posture code is ported from the same project (MIT License, Copyright lin-pycom). Meow sounds and animal clips are from [Mixkit](https://mixkit.co/).
