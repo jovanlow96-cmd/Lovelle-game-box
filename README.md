@@ -7,3 +7,5 @@ On iPad: open in Safari, Share, Add to Home Screen, then open it once while onli
 ## Credits
 
 My Kitten uses the cat model from [ragdoll-pet](https://github.com/lin-pycom/ragdoll-pet) by lin-pycom (布偶猫模型：lin-pycom), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was changed: kitten proportions, fewer triangles, fur strands packed for the browser. The posture code is ported from the same project (MIT License, Copyright lin-pycom). Meow sounds and animal clips are from [Mixkit](https://mixkit.co/).
+
+The puppy, garden and food in 小狗数一数 (Count and feed) were made for this app. Its bark is from Mixkit.
