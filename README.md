@@ -15,3 +15,5 @@ The market stall, fruit and vegetables in 听一听 (Listen and find) were made 
 The tiger cub in Trace and go is made from the same [ragdoll-pet](https://github.com/lin-pycom/ragdoll-pet) cat model by lin-pycom ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). It was changed: tiger cub proportions, round ears, a short striped coat and fewer hairs. The meadow was made for this app.
 
 The animals, toys, numbers and garden in Link the Same were made for this app.
+
+Princess Dress-Up: the princess is shaped from the [MakeHuman](https://github.com/makehumancommunity/makehuman) base mesh and textures (CC0, public domain). Her gowns, hair, crowns, shoes, dance and the palace were made for this app. It is drawn with [three.js](https://threejs.org) (MIT License, Copyright three.js authors).

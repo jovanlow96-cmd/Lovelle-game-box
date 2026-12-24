@@ -1,11 +1,13 @@
 // Offline cache for Lovelle's Game Box. Bump VERSION whenever any file changes.
-const VERSION='gamebox-v34';
+const VERSION='gamebox-v35';
 const FILES=['./','index.html','art.js','grandstander.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // Real animal clips and their still pictures. They stay in their own cache across updates: to change a clip, give it a new file name.
 const MEDIA='gamebox-media';
 const CLIPS=['real/bg.jpg',...'bird cat cow dog duck elephant fish m-kit m-play m-sil p-black p-brown p-calico p-ginger p-grey p-siamese p-tabby p-white panda pig rabbit s-cat s-cat-eat s-cow-eat s-dog s-dog-eat s-elephant-eat s-giraffe s-giraffe-eat s-horse s-horse-eat s-monkey s-monkey-eat s-parrot s-parrot-eat s-rabbit s-sheep-eat s-squirrel s-squirrel-eat s-zebra s-zebra-eat sc-dream sc-field sc-meadow sc-night sc-palace sc-room sc-snow sc-theatre sc-world sheep tiger'.split(' ').flatMap(n=>['real/'+n+'.mp4','real/'+n+'.jpg']),
   // My Kitten: her body, her room, her food and her voice
   ...'cat.bin day.jpg food-fish-1.jpg food-fish-5.jpg food-kibble-1.jpg food-kibble-5.jpg food-milk-1.jpg food-milk-5.jpg i-blue.webp i-fish.webp i-kibble.webp i-milk.webp i-moon.webp i-red.webp i-sun.webp i-yellow.webp meow1.mp3 meow2.mp3 night.jpg room.bin'.split(' ').map(n=>'kitten/'+n),
+  // Princess Dress-Up: her body, her gowns, the palace and the pictures of her things
+  ...'ball.bin ball.jpg brows.png damask.png env-ball.bin env-room.bin eyes.png flower.bin girl.bin hair-a.png i-back.webp i-ball.webp i-c-blue.webp i-c-green.webp i-c-pink.webp i-c-purple.webp i-c-red.webp i-c-yellow.webp i-dance.webp i-flower.webp i-k-flower.webp i-k-gold.webp i-k-silver.webp i-n-heart.webp i-n-pearl.webp i-n-star.webp i-palace.webp i-room.webp i-rose.webp i-s-blue.webp i-s-green.webp i-s-pink.webp i-s-purple.webp i-s-red.webp i-s-yellow.webp i-snow.webp i-star.webp i-wardrobe.webp lace.png lashes.png room.jpg skin.jpg snow.bin star.bin teeth.jpg tile.jpg tile.mp4'.split(' ').map(n=>'princess/'+n),
   // 小狗数一数: the puppy, its garden and the food
   ...'b-bone.webp b-carrot.webp b-strawberry.webp bark.mp3 garden.bin garden.jpg i-bone.webp i-carrot.webp i-strawberry.webp items.bin puppy.bin tile.jpg tile.mp4'.split(' ').map(n=>'puppy/'+n),
   // 听一听: the market stall and the fruit (the kitten is My Kitten's)
@@ -34,7 +36,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   if(r.mode==='navigate'){e.respondWith(pageFirst(r));return}
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{
-    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|kitten|puppy|market|trace|link|home)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
+    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|princess|kitten|puppy|market|trace|link|home)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
     return res;
   })));
 });
