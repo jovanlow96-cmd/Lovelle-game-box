@@ -1,5 +1,5 @@
 // Offline cache for Lovelle's Game Box. Bump VERSION whenever any file changes.
-const VERSION='gamebox-v29';
+const VERSION='gamebox-v30';
 const FILES=['./','index.html','art.js','grandstander.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // Real animal clips and their still pictures. They stay in their own cache across updates: to change a clip, give it a new file name.
 const MEDIA='gamebox-media';
@@ -7,7 +7,9 @@ const CLIPS=['real/bg.jpg',...'bird cat cow dog duck elephant fish m-kit m-play 
   // My Kitten: her body, her room, her food and her voice
   ...'cat.bin day.jpg food-fish-1.jpg food-fish-5.jpg food-kibble-1.jpg food-kibble-5.jpg food-milk-1.jpg food-milk-5.jpg i-blue.webp i-fish.webp i-kibble.webp i-milk.webp i-moon.webp i-red.webp i-sun.webp i-yellow.webp meow1.mp3 meow2.mp3 night.jpg room.bin'.split(' ').map(n=>'kitten/'+n),
   // 小狗数一数: the puppy, its garden and the food
-  ...'b-bone.webp b-carrot.webp b-strawberry.webp bark.mp3 garden.bin garden.jpg i-bone.webp i-carrot.webp i-strawberry.webp items.bin puppy.bin tile.jpg tile.mp4'.split(' ').map(n=>'puppy/'+n)];
+  ...'b-bone.webp b-carrot.webp b-strawberry.webp bark.mp3 garden.bin garden.jpg i-bone.webp i-carrot.webp i-strawberry.webp items.bin puppy.bin tile.jpg tile.mp4'.split(' ').map(n=>'puppy/'+n),
+  // 听一听: the market stall and the fruit (the kitten is My Kitten's)
+  ...'goods.bin stall.bin stall.jpg tile.jpg tile.mp4'.split(' ').map(n=>'market/'+n)];
 async function saveClips(){
   const c=await caches.open(MEDIA);
   // one at a time per lane; a clip that fails is fetched again the first time a game asks for it
@@ -26,7 +28,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   if(r.mode==='navigate'){e.respondWith(pageFirst(r));return}
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{
-    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|kitten|puppy)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
+    if(res.ok&&new URL(r.url).origin===location.origin){const copy=res.clone();caches.open(/\/(real|kitten|puppy|market)\//.test(r.url)?MEDIA:VERSION).then(c=>c.put(r,copy))}
     return res;
   })));
 });
