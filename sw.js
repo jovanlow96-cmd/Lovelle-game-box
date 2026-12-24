@@ -1,5 +1,5 @@
 // Offline cache for Lovelle's Game Box. Bump VERSION whenever any file changes.
-const VERSION='gamebox-v24';
+const VERSION='gamebox-v25';
 const FILES=['./','index.html','art.js','grandstander.woff2','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 // Real animal clips and their still pictures. They stay in their own cache across updates: to change a clip, give it a new file name.
 const MEDIA='gamebox-media';
